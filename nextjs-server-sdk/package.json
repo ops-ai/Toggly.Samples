@@ -28,7 +28,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.4.6",
     "typescript": "^6",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@ops-ai/toggly-eval": "2.1.1"
