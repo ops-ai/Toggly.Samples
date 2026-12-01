@@ -8,7 +8,7 @@ export default defineConfig({
   use: { launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {} },
   projects: modes.map((name, index) => ({ name, use: { baseURL: `http://127.0.0.1:${4195 + index}` } })),
   webServer: modes.map((mode, index) => ({
-    command: `npm run dev -- --host 127.0.0.1 --port ${4195 + index} --strictPort`,
+    command: `npm run dev -- --host 127.0.0.1 --port ${4195 + index} --strictPort --bypass-lock`,
     url: `http://127.0.0.1:${4195 + index}`,
     reuseExistingServer: false,
     env: {
