@@ -16,7 +16,7 @@
     "@angular/core": "22.3.0",
     "@angular/forms": "22.3.0",
     "@angular/platform-browser": "22.3.0",
-    "@angular/router": "22.3.0",
+    "@angular/router": "22.3.2",
     "@ops-ai/ngx-feature-flags-toggly": "2.11.1",
     "@ops-ai/toggly-hooks-types": "1.4.6",
     "rxjs": "~7.8.2",
