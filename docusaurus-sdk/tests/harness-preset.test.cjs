@@ -55,4 +55,16 @@ test("only paired Live E2E identities and demo roles supply a claim", (t) => {
     global.document.cookie = cookie;
     assert.equal(resolveHarnessPreset().role, undefined);
   }
+  for (const [search, cookie] of [
+    ["?identity=alice", "toggly-filter-claims=admin"],
+    ["?identity=alice", "toggly-identity=bob; toggly-filter-claims=admin"],
+    ["", "demo-identity=alice; toggly-filter-claims=admin"],
+    ["?identity=bob", "toggly-identity=alice; toggly-filter-claims=admin"],
+  ]) {
+    global.window.location.search = search;
+    global.document.cookie = cookie;
+    const resolved = resolveHarnessPreset();
+    assert.equal(resolved.role, undefined);
+    assert.equal(resolved.identity, search === "?identity=bob" ? "bob" : "alice");
+  }
 });

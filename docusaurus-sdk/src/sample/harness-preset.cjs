@@ -42,7 +42,11 @@ function resolveHarnessPreset() {
   const role = readCookie("toggly-filter-claims");
   const persona = require("./catalog.cjs").users[preset];
   // Only forward the public demo role for the corresponding harness identity.
-  if (identityOverride === persona.identity && role === persona.claims.role) {
+  if (
+    readCookie("toggly-identity") === persona.identity &&
+    identityOverride === persona.identity &&
+    role === persona.claims.role
+  ) {
     return { preset, identity: identityOverride, role };
   }
   return { preset, identity: identityOverride };
