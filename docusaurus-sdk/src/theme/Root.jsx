@@ -19,11 +19,11 @@ export default function Root({ children }) {
   const offline = !generated.appKey;
   // Default on SSR/static HTML; apply harness cookies/query after mount to avoid hydration mismatch.
   const [preset, setPreset] = useState("matching");
-  const [harnessIdentity, setHarnessIdentity] = useState(undefined);
+  const [harness, setHarness] = useState(null);
   useEffect(() => {
     const resolved = resolveHarnessPreset();
     setPreset(resolved.preset);
-    setHarnessIdentity(resolved.identity);
+    setHarness(resolved);
   }, []);
   const [order, setOrder] = useState("vip");
   const [toggles, setToggles] = useState(() =>
@@ -31,25 +31,28 @@ export default function Root({ children }) {
   );
   const [safeDefaults, setSafeDefaults] = useState(false);
   const [entityFilter, setEntityFilter] = useState(null);
-  const resolvedIdentity =
-    harnessIdentity || catalog.users[preset].identity;
+  const selected = harness?.preset === preset ? harness : null;
+  const resolvedIdentity = selected?.identity || catalog.users[preset].identity;
+  const role = selected?.role;
   const config = useMemo(
     () => ({
       ...generated,
       identity: resolvedIdentity,
+      ...(role ? { claims: { role } } : {}),
       featureFlagsRefreshInterval: 1000,
       flagDefaults:
         offline && !safeDefaults
           ? catalog.fixtureFlags(preset, toggles)
           : Object.fromEntries(catalog.allKeys.map((k) => [k, false])),
     }),
-    [preset, toggles, safeDefaults, resolvedIdentity],
+    [preset, toggles, safeDefaults, resolvedIdentity, role],
   );
   const sessionKey = JSON.stringify([
     preset,
     toggles,
     safeDefaults,
     resolvedIdentity,
+    role,
   ]);
   const workshop = {
     offline,
