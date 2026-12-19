@@ -35,9 +35,16 @@ function resolveHarnessPreset() {
   const fromHarness =
     normalizePreset(readCookie("sample-preset")) ||
     normalizePreset(readCookie("toggly-preset"));
-  const preset = fromQuery || fromHarness || "matching";
   const identityOverride =
     params.get("identity")?.trim() || readHarnessIdentity()?.trim() || undefined;
+  const preset = fromQuery || fromHarness ||
+    (identityOverride === "bob" ? "nonmatching" : "matching");
+  const role = readCookie("toggly-filter-claims");
+  const persona = require("./catalog.cjs").users[preset];
+  // Only forward the public demo role for the corresponding harness identity.
+  if (identityOverride === persona.identity && role === persona.claims.role) {
+    return { preset, identity: identityOverride, role };
+  }
   return { preset, identity: identityOverride };
 }
 

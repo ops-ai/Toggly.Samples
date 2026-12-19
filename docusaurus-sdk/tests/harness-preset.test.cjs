@@ -33,3 +33,26 @@ test("resolveHarnessPreset reads sample-preset cookie when query is absent", () 
     global.window = originalWindow;
   }
 });
+
+test("only paired Live E2E identities and demo roles supply a claim", (t) => {
+  const originalDocument = global.document;
+  const originalWindow = global.window;
+  t.after(() => {
+    global.document = originalDocument;
+    global.window = originalWindow;
+  });
+  global.window = { location: { search: "" } };
+  global.document = { cookie: "toggly-identity=bob; toggly-filter-claims=user" };
+  assert.deepEqual(resolveHarnessPreset(), {
+    preset: "nonmatching", identity: "bob", role: "user",
+  });
+  for (const cookie of [
+    "toggly-identity=bob; toggly-filter-claims=admin",
+    "toggly-identity=alice; toggly-filter-claims=arbitrary",
+    "toggly-filter-claims=admin",
+    "toggly-identity=alice",
+  ]) {
+    global.document.cookie = cookie;
+    assert.equal(resolveHarnessPreset().role, undefined);
+  }
+});
