@@ -1,9 +1,9 @@
 # Exact published versions checked on 2026-10-19. Compile with uv pip compile --generate-hashes.
-Django==6.1.3
+Django==6.1.4
 toggly==1.3.2
 toggly-django==0.5.0
 gunicorn==27.0.1
 python-dotenv==1.2.4
 # Used only by deterministic test fixtures to sign local definitions.
-cryptography==50.0.2
+cryptography==51.0.1
 whitenoise==6.12.0
