@@ -40,7 +40,7 @@ Frontend telemetry is enabled by default when `TOGGLY_APP_KEY` is configured. Se
 
 Automatic checks are recorded at the SDK evaluation boundary. The workshop button explicitly records one usage and one view for `docusaurus-workshop` with the `workshop` variant, adds two to `docusaurus-sample-actions`, sets `docusaurus-sample-gauge` to three, and awaits a best-effort flush. Explicit usage/view calls do not perform another flag check. Rendering a component does not imply a view. Telemetry delivery is bounded and best effort; it must not be used as an authorization or billing decision.
 
-Identity is supplied before each client first fetches. This installed binding/core does not expose startup groups/claims or a context setter. The shown groups/claims are fixture reference inputs and are not sent in live mode. Switching users remounts clients with their supported identity configuration. Order evaluation uses a separate actual core instance, so two client requests are intentional. The plugin's mapped navbar may also evaluate independently with its configured build identity; it is not a session-aware authorization boundary.
+Switching users creates fresh clients with the selected identity. Ordinary visits send no groups or claims. Live E2E also supplies the public demo role when the `toggly-identity` and `toggly-filter-claims` cookies match the selected persona (Alice/admin or Bob/user). These values control the demo UI and grant no permissions. Order evaluation uses a separate core client, so two client requests are intentional. The plugin's mapped navbar may also evaluate independently with its configured build identity.
 
 ## What each section teaches
 
@@ -178,4 +178,4 @@ applying the Non-matching preset, expect those flags to be off. If an SDK cannot
 evaluate one of these filters, identify that gap in the sample README rather
 than reporting a false result.
 
-The live browser cannot synthesize country/User-Agent headers, and this installed client cannot send the reference groups/claims. Configure those rules for learning, but do not expect their offline preset outcomes to be reproducible by the live buttons. The shared [Sample Contract](../docs/SAMPLE_CONTRACT.md) defines the catalog conventions.
+The live preset buttons change identity. They leave the order and the browser's country and User-Agent unchanged. Select VIP Order or Standard Order separately to test the context rule. The shared [Sample Contract](../docs/SAMPLE_CONTRACT.md) defines the catalog conventions.
