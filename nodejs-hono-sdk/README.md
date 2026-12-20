@@ -2,6 +2,8 @@
 
 Runnable Hono app that shows how Toggly attaches evaluation helpers to each request via `@ops-ai/toggly-hono` middleware. Requires Node 22+.
 
+The published `@ops-ai/toggly-hono` 0.5 adapter requires Hono 4 and `@ops-ai/toggly-node-core` 0.14.x. Check its dependency ranges before upgrading either package.
+
 ## Quick start
 
 ```sh

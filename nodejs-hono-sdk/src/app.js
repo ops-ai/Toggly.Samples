@@ -51,7 +51,7 @@ export function createApp({ appKey = '', environment = 'Production', fixtureUrl,
     c.header('X-Toggly-Source', c.get('provenance').replaceAll('—', '-'));
     await next();
   });
-  // Adapter helpers accept ambient context only in 0.3.0. Core accepts the Order
+  // The adapter's isFeatureOn uses the request context. Core accepts the Order
   // as a separate third argument, so entity rules see Order.Vip without replacing
   // the request identity/claims. All page rows use this same evaluation path.
   const evaluate = async c => {
