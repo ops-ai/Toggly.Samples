@@ -102,7 +102,7 @@ export function App() {
         <div className="panel"><h3>Negate</h3><p>{legacyApi.isEnabled ? 'Legacy API content shows while api-v2 is OFF.' : 'api-v2 is ON, so the legacy content is hidden.'}</p></div>
         <div className="panel"><h3>Multi-key</h3><p>All: {allCore.isEnabled ? 'ON' : 'OFF'} · Any: {anyCore.isEnabled ? 'ON' : 'OFF'}</p><Feature featureKeys={['new-dashboard', 'api-v2']} requirement="any"><p className="success">At least one dashboard/API decision is enabled.</p></Feature></div>
       </div>
-      <p className="caveat"><strong>Variant limitation:</strong> Electron SDK 1.1.0 publishes boolean flags and gates, but no named-variant or experiment-assignment API. Telemetry variants label explicit events; they are not an A/B assignment.</p>
+      <p className="caveat"><strong>Variants</strong> This sample uses ON and OFF branches. Variant assignment is disabled. The variant labels on telemetry events describe usage and views.</p>
     </section>
 
     <section id="programmatic">

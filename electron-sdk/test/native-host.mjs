@@ -59,8 +59,12 @@ export async function launchElectron({ executable, hostDirectory, reportPath, en
     ])
     if (outcome.code !== 0) throw new Error(`Electron exited ${outcome.code ?? outcome.signal}\n${output}`)
     if (!existsSync(reportPath)) throw new Error(`Electron exited without a host report\n${output}`)
-    if (existsSync(pidPath) && alive(Number(readFileSync(pidPath, 'utf8')))) {
-      throw new Error('Electron launcher exited while its owned app remained alive')
+    // On macOS, open -W can close just before the Electron PID disappears.
+    // Require actual process exit before accepting the host report.
+    if (existsSync(pidPath)) {
+      const pid = Number(readFileSync(pidPath, 'utf8'))
+      const exited = process.platform === 'darwin' ? await waitForExit(pid, 2_000) : !alive(pid)
+      if (!exited) throw new Error('Electron launcher exited while its owned app remained alive')
     }
     return outcome.code
   } catch (error) {

@@ -1,10 +1,10 @@
 # Electron SDK Sample
 
-A beginner-oriented Electron 44 + React 19 desktop application using published
-[`@ops-ai/electron-feature-flags-toggly`](https://www.npmjs.com/package/@ops-ai/electron-feature-flags-toggly) (exact pin in [`package.json`](package.json) / [`package-lock.json`](package-lock.json)).
-It pins Electron 44.3.0, electron-vite 5.0.0, React 19.3.0, Vite React plugin
-5.2.0, TypeScript 7.0.2, Vitest 5.0.0, and dotenv 17.4.2. These were checked
-against npm on 2026-09-12. Run with Node 22.12+; CI uses Node 24.
+This desktop sample uses Electron 45, React 19 and the published
+[`@ops-ai/electron-feature-flags-toggly`](https://www.npmjs.com/package/@ops-ai/electron-feature-flags-toggly) SDK.
+Use Node 22.12 or later. CI uses Node 24. See [package.json](package.json)
+for the exact versions and [package-lock.json](package-lock.json) for the
+resolved dependency tree.
 
 A **feature flag** is a named decision in an app. Its rule can make
 `new-dashboard` ON for one rollout and OFF for another without rebuilding the
@@ -80,9 +80,9 @@ rollouts stable for that identity.
 For `ExpressCheckout`, this sample sends the published entity object
 `{ kind: 'Order', key: 'ord-vip', attributes: { Id, Vip, Total } }` only to
 that evaluation. It does not change the desktop identity to inspect an order.
-The published Electron SDK publishes boolean flags and
-all/any/negate gates, but no named-variant or experiment-assignment API. The
-dashboard labels are boolean UI branches, not A/B assignments.
+The dashboard uses boolean flags and all/any/negate gates. This sample
+leaves variant assignment disabled. To use named variants with the published
+SDK, enable `enableVariants` in main and read `getVariant` in the renderer.
 
 ## Main-owned telemetry
 
