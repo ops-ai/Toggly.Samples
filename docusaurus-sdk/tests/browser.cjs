@@ -413,6 +413,20 @@ async function expectNativeReady(page, enabled) {
       "old provider/core polling must be cleaned up",
     );
     assert(requests.some((u) => u.searchParams.get("u") === "bob"));
+    for (const [identity, role] of [["alice", "admin"], ["bob", "user"]]) {
+      const start = requests.length;
+      await context.addCookies([
+        { name: "toggly-identity", value: identity, url },
+        { name: "toggly-filter-claims", value: role, url },
+      ]);
+      await p.reload();
+      await expect.poll(() =>
+        requests.slice(start).some((u) =>
+          u.searchParams.get("u") === identity &&
+          u.searchParams.get("claim.role") === role,
+        ),
+      ).toBe(true);
+    }
     await context.close();
     const observedFields = [
       ...new Set(telemetryPackets.flatMap((packet) => Object.keys(packet))),
