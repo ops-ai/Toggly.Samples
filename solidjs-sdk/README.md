@@ -1,6 +1,8 @@
 # SolidJS SDK workshop
 
-A client-only SolidJS app with a `TogglyProvider`, reactive `Feature` gates, programmatic checks, identity presets, and **Order**-scoped evaluation.
+A client-only Solid 2 app with a `TogglyProvider`, reactive `Feature` gates, programmatic checks, identity presets, and **Order**-scoped evaluation.
+
+The app imports `@ops-ai/solid-feature-flags-toggly/solid2` and uses `@solidjs/web` for rendering. The provider exposes reactive `loading()` and `flags()` accessors for both initial state and subsequent refreshes.
 
 ## Quick start
 
@@ -64,16 +66,16 @@ After a successful online refresh, verified definitions can be restored from `lo
 
 ## Workshop sections
 
-| #   | Section           | Focus                            |
-| --- | ----------------- | -------------------------------- |
-| 1   | Home              | Checklist, refresh, first toggle |
-| 2   | Declarative gates | Feature, negate, all/any         |
-| 3   | Programmatic API  | Evaluate, telemetry actions      |
-| 4   | Identity          | Matching / non-matching presets  |
-| 5   | Entity context    | Order `Vip`                      |
-| 6   | Filters matrix    | Shared filter keys               |
-| 7   | Solid ownership   | Signals, resource, local gate    |
-| 8   | Configuration     | Missing-key banner               |
+| #   | Section           | Focus                              |
+| --- | ----------------- | ---------------------------------- |
+| 1   | Home              | Checklist, refresh, first toggle   |
+| 2   | Declarative gates | Feature, negate, all/any           |
+| 3   | Programmatic API  | Evaluate, telemetry actions        |
+| 4   | Identity          | Matching / non-matching presets    |
+| 5   | Entity context    | Order `Vip`                        |
+| 6   | Filters matrix    | Shared filter keys                 |
+| 7   | Solid ownership   | Signals, live snapshot, local gate |
+| 8   | Configuration     | Missing-key banner                 |
 
 ## Learn more
 

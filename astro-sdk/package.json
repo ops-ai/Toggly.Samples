@@ -14,13 +14,13 @@
   },
   "dependencies": {
     "@astrojs/node": "11.2.1",
-    "@astrojs/react": "7.1.9",
-    "@astrojs/svelte": "9.1.6",
+    "@astrojs/react": "7.1.10",
+    "@astrojs/svelte": "9.1.7",
     "@astrojs/vue": "7.1.6",
     "@nanostores/react": "2.0.1",
     "@nanostores/vue": "1.1.0",
     "@ops-ai/astro-feature-flags-toggly": "1.21.0",
-    "astro": "7.4.14",
+    "astro": "7.5.2",
     "nanostores": "1.5.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.1",
     "typescript": "6.0.3"
   },
   "engines": {
