@@ -1,16 +1,15 @@
 import { defineConfig } from 'vite';
-import { solidStart } from '@solidjs/start/config';
-import { nitro } from 'nitro/vite';
+import solid from '@solidjs/vite-plugin';
+
 export default defineConfig({
-  plugins: [solidStart(), nitro()],
-  server: {
-    // Discover the initial client routes before their HMR update can interrupt
-    // first-page hydration and leave the toolbar and user effects queued.
-    warmup: { clientFiles: ['./src/app.tsx'] },
-  },
-  optimizeDeps: {
-    // The development toolbar's trace-mapping import selects resolve-uri's UMD
-    // browser entry. Prebundle that boundary so it supplies the ESM default export.
-    include: ['@jridgewell/resolve-uri'],
-  },
+  // Vite's development server needs an ESM boundary for this CommonJS helper.
+  optimizeDeps: { include: ['@ops-ai/toggly-hooks-types'] },
+
+  plugins: [
+    solid({
+      start: { nodeServer: true, middleware: './src/routes/api/submit.ts', devtools: true },
+      ssr: true,
+      serverFunctions: true,
+    }),
+  ],
 });

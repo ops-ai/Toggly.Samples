@@ -1,6 +1,8 @@
 # SolidStart SDK workshop
 
-A SolidStart app that evaluates flags on the **server**, hydrates a browser `TogglyProvider` from a signed public snapshot, and independently guards a POST handler with the backend client.
+A Solid 2 app in the Vite plugin’s Start mode that evaluates flags on the **server**, hydrates a browser `TogglyProvider` from a signed public snapshot, and independently guards a POST handler with the backend client.
+
+Start mode replaces the Solid 1 `@solidjs/start` integration. The plugin generates client and server entries, runs the submit guard as request middleware and serves the production build with Node. Solid Router 2 handles navigation. The browser imports `@ops-ai/solid-feature-flags-toggly/solid2`.
 
 ## Quick start
 
@@ -13,7 +15,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open **http://localhost:5173**. Empty keys show configuration banners and safe defaults. Set keys in `.env` and rebuild when changing any `VITE_` variable.
+Open **http://localhost:5173**. Empty keys show configuration banners and safe defaults. Both `npm run dev` and `npm start` load the optional `.env` file in this directory. Shell variables take precedence. Restart after editing the file. For production, run `npm run build` before `npm start` and rebuild when changing any `VITE_` variable.
 
 | Variable                 | Role                                         |
 | ------------------------ | -------------------------------------------- |
@@ -51,7 +53,7 @@ return Response.json({ message: 'Enhanced submit branch ran on the server.' });
 
 **Browser gates** (same package as SolidJS — `Feature`, `useFeatureFlag` in `src/routes/index.tsx`).
 
-Identity presets are teaching data, not authentication. Boolean gates only — no experiment enrollment API ([OPS-2003](https://linear.app/opsai/issue/OPS-2003)).
+Identity presets are teaching data, not authentication. The sample uses boolean gates and leaves variant assignment disabled.
 
 ## Workshop sections
 
