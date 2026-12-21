@@ -4,6 +4,8 @@ This is an engineering acceptance runner for published NestJS, SolidJS/SolidStar
 
 Node 24 and Chromium are required. Dependencies are exact public npm references with a registry lock; SDK source files and local SDK tarballs are never imported. The optional framework build dependencies resolve published adapter peers and bundle the browser probe. The Nest leg uses an application context and request-scoped services, without an HTTP listener or upload middleware.
 
+The browser probe uses the Solid 2 entry point of the Toggly adapter. The backend probe uses its separate server export. Each backend adapter resolves its own supported version of `@ops-ai/toggly-node-core`. Use `npm ls @ops-ai/toggly-node-core` to see which version each fixture exercises.
+
 ## Install and validate harness mechanics
 
 ```sh
