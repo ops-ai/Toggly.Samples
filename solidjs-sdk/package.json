@@ -7,27 +7,27 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "format": "npm exec --yes --package=prettier@3.6.2 -- prettier --no-error-on-unmatched-pattern --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx,mjs,json,css,html}\" \"*.{ts,mjs,json,md,html}\"",
-    "format:check": "npm exec --yes --package=prettier@3.6.2 -- prettier --no-error-on-unmatched-pattern --check \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx,mjs,json,css,html}\" \"*.{ts,mjs,json,md,html}\"",
+    "format": "npm exec --yes --package=prettier@3.10.3 -- prettier --no-error-on-unmatched-pattern --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx,mjs,json,css,html}\" \"*.{ts,mjs,json,md,html}\"",
+    "format:check": "npm exec --yes --package=prettier@3.10.3 -- prettier --no-error-on-unmatched-pattern --check \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx,mjs,json,css,html}\" \"*.{ts,mjs,json,md,html}\"",
     "prebuild": "npm run format:check"
   },
   "dependencies": {
-    "@ops-ai/solid-feature-flags-toggly": "0.6.0",
-    "solid-js": "^1.9.18"
+    "@ops-ai/solid-feature-flags-toggly": "0.6.2",
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
     "@solidjs/testing-library": "^0.8.10",
-    "jsdom": "^31.0.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.8",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
     "vite-plugin-solid": "^2.11.17",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.12.0"
   },
   "overrides": {
-    "@ops-ai/toggly-eval": "2.1.1",
-    "@ops-ai/toggly-node-core": "0.13.1"
+    "@ops-ai/toggly-eval": "2.2.0",
+    "@ops-ai/toggly-node-core": "0.14.0"
   }
 }

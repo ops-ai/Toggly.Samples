@@ -1,6 +1,9 @@
-import type { APIEvent } from '@solidjs/start/server';
-import { requestScope } from '../../lib/flags.server';
-export async function POST(event: APIEvent) {
+import type { StartMiddleware } from '@solidjs/vite-plugin';
+const submit: StartMiddleware = async (event, next) => {
+  if (new URL(event.request.url).pathname !== '/api/submit') return next();
+  if (event.request.method !== 'POST')
+    return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+  const { requestScope } = await import('../../lib/flags.server');
   const body = await event.request.json();
   const scope = await requestScope(body.matching === true, event.request);
   try {
@@ -14,4 +17,5 @@ export async function POST(event: APIEvent) {
   } finally {
     scope.dispose();
   }
-}
+};
+export default submit;
