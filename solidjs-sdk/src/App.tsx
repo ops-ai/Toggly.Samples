@@ -1,11 +1,11 @@
-import { createSignal, For, Show, Suspense } from 'solid-js';
+import { createSignal, onSettled, For, Show } from 'solid-js';
 import {
   Feature,
   TogglyProvider,
   useFeatureFlag,
   useToggly,
   type TogglyOptions,
-} from '@ops-ai/solid-feature-flags-toggly';
+} from '@ops-ai/solid-feature-flags-toggly/solid2';
 import { defaults, keys, order, presets, sections } from './catalog';
 
 function Workshop(props: { configured: boolean }) {
@@ -19,7 +19,9 @@ function Workshop(props: { configured: boolean }) {
   // The entity is supplied at the read boundary; it never changes global identity.
   const checkout = useFeatureFlag('ExpressCheckout', () => order(vip()));
   // A device prerequisite can only narrow a remotely enabled feature.
-  toggly.client.setLocalGates([{ id: 'device', flagKeys: ['api-v2'], isEnabled: deviceReady }]);
+  onSettled(() => {
+    toggly.client.setLocalGates([{ id: 'device', flagKeys: ['api-v2'], isEnabled: deviceReady }]);
+  });
   const apply = async (matching: boolean) => {
     const preset = presets[matching ? 'Matching' : 'Non-matching'];
     setIdentity(preset.identity);
@@ -91,9 +93,8 @@ function Workshop(props: { configured: boolean }) {
           <p>At least one feature is enabled.</p>
         </Feature>
         <p>
-          Boolean alternative:{' '}
-          <strong>{dashboard() ? 'New experience' : 'Classic experience'}</strong>. This is not a
-          variant assignment; this SDK exposes no experiment assignment API.
+          Boolean flag <strong>{dashboard() ? 'New experience' : 'Classic experience'}</strong>.
+          This workshop leaves variant assignment disabled.
         </p>
       </section>
       <section id="section-2">
@@ -242,12 +243,12 @@ function Workshop(props: { configured: boolean }) {
         <Feature feature="api-v2" negate>
           <p>API v2 held by remote or local gate.</p>
         </Feature>
-        <Suspense fallback={<p>Initial resource loading…</p>}>
-          <ResourceView />
-        </Suspense>
+        <Show when={!toggly.loading()} fallback={<p>Loading flags…</p>}>
+          <p>Snapshot keys: {Object.keys(toggly.flags()).length}</p>
+        </Show>
         <p>
-          The resource observes initialization; the live snapshot above observes later refreshes.
-          This browser sample makes no SolidStart SSR claim.
+          The provider supplies the initial defaults. Its flags accessor updates this count after
+          each refresh.
         </p>
       </section>
       <section id="section-7">
@@ -270,10 +271,6 @@ function Workshop(props: { configured: boolean }) {
       </section>
     </main>
   );
-}
-function ResourceView() {
-  const toggly = useToggly();
-  return <p>Initial resource keys: {Object.keys(toggly.resource() ?? {}).length}</p>;
 }
 export default function App(props: { config?: TogglyOptions } = {}) {
   // Only browser application identifiers belong in VITE_ variables, never secrets.
