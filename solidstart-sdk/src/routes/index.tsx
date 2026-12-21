@@ -1,12 +1,12 @@
-import { A, createAsync, useSearchParams } from '@solidjs/router';
-import { For, Show, createSignal, lazy, Suspense } from 'solid-js';
+import { useSearchParams } from '@solidjs/router';
+import { For, Show, createMemo, createSignal, onSettled, lazy, Loading } from 'solid-js';
 import {
   Feature,
   TogglyProvider,
   useFeatureFlag,
   useToggly,
   type TogglySnapshot,
-} from '@ops-ai/solid-feature-flags-toggly';
+} from '@ops-ai/solid-feature-flags-toggly/solid2';
 import { keys, order } from '../catalog';
 import { getFlags } from '../lib/flags';
 import '../style.css';
@@ -22,9 +22,11 @@ function Workshop(props: {
   const [device, setDevice] = createSignal(true);
   const [result, setResult] = createSignal('Choose an API exercise.');
   // Local conditions narrow a remotely enabled flag. They never turn a remote false on.
-  t.client.setLocalGates([
-    { id: 'device-ready', flagKeys: ['enhanced-submit'], isEnabled: () => device() },
-  ]);
+  onSettled(() => {
+    t.client.setLocalGates([
+      { id: 'device-ready', flagKeys: ['enhanced-submit'], isEnabled: () => device() },
+    ]);
+  });
   const submit = async () => {
     const response = await fetch('/api/submit', {
       method: 'POST',
@@ -99,9 +101,9 @@ function Workshop(props: {
           <p>Any: at least one rollout is enabled</p>
         </Feature>
         <Feature feature="beta-access">
-          <Suspense fallback={<p>Loading panel…</p>}>
+          <Loading fallback={<p>Loading panel…</p>}>
             <Panel />
-          </Suspense>
+          </Loading>
         </Feature>
         <Feature feature="beta-access" negate>
           <p>Lazy beta panel is gated.</p>
@@ -135,7 +137,7 @@ function Workshop(props: {
       </section>
       <section id="section-3">
         <h2>Identity</h2>
-        <A href="/?preset=matching">Matching</A> <A href="/?preset=non-matching">Non-matching</A>
+        <a href="/?preset=matching">Matching</a> <a href="/?preset=non-matching">Non-matching</a>
         <pre>{JSON.stringify(props.snapshot.context, null, 2)}</pre>
         <p>
           Navigation invokes a fresh server query. Each request copies identity, groups and claims;
@@ -227,7 +229,7 @@ function Workshop(props: {
         <Feature feature="enhanced-submit" negate>
           <p>Local or remote submit gate is closed.</p>
         </Feature>
-        <A href="/about">Leave workshop to dispose provider</A>
+        <a href="/about">Leave workshop to dispose provider</a>
         <p>
           Request handlers dispose only their wrapper; the process owner closes the shared Node
           client on shutdown. SolidStart handles query serialization; use serializeSnapshot only for
@@ -259,7 +261,7 @@ function Workshop(props: {
 export default function Home() {
   const [params] = useSearchParams();
   const matching = () => params.preset !== 'non-matching';
-  const data = createAsync(() => getFlags(matching()));
+  const data = createMemo(() => getFlags(matching()));
   const snapshot = () => data()?.snapshot;
   return (
     <Show when={snapshot()}>

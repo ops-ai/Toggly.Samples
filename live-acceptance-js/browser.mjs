@@ -1,4 +1,4 @@
-import { createClient } from '@ops-ai/solid-feature-flags-toggly';
+import { createClient } from '@ops-ai/solid-feature-flags-toggly/solid2';
 import { createToggly } from '@ops-ai/toggly-sveltekit';
 const context = (identity) => ({
   identity,

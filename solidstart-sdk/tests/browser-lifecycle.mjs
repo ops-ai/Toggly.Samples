@@ -82,9 +82,8 @@ export async function runWithCleanup(run, cleanup) {
 export async function importDevelopmentToolbar(page, timeoutMs = 15_000) {
   return await within(
     page.evaluate(async () => {
-      const viewer =
-        await import('/node_modules/@solidjs/start/dist/shared/dev-toolbar/error-viewer/index.jsx');
-      return typeof viewer.default;
+      const tools = await import('/node_modules/@solidjs/start-devtools/dist/index.js');
+      return typeof tools.DevToolbar;
     }),
     timeoutMs,
     'Development toolbar import',
