@@ -11,7 +11,7 @@ import {
 test('a stalled real browser module import fails within its deadline and cleans up', async () => {
   let moduleRequested = false;
   const server = createServer((request, response) => {
-    if (request.url.includes('/error-viewer/')) {
+    if (request.url.includes('/start-devtools/')) {
       moduleRequested = true;
       // Keep the actual HTTP module response pending; never fulfill a fake module.
       return;

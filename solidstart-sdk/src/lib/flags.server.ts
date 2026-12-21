@@ -1,5 +1,5 @@
 import { createTogglyClient, createTogglyRequest } from '@ops-ai/solid-feature-flags-toggly/server';
-import { getRequestEvent } from 'solid-js/web';
+import { getRequestEvent } from '@solidjs/web';
 import { keys, defaults, presets } from '../catalog';
 // Backend rules/key remain in this server module. Only the client's definition cache is
 // shared; identity, claims and entity context are passed for each evaluation below.

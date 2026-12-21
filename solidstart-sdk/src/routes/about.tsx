@@ -1,4 +1,3 @@
-import { A } from '@solidjs/router';
 export default function About() {
   return (
     <main>
@@ -7,7 +6,7 @@ export default function About() {
         The workshop provider has unmounted; its network requests, polling timer and live socket
         have been disposed.
       </p>
-      <A href="/">Return to workshop</A>
+      <a href="/">Return to workshop</a>
     </main>
   );
 }

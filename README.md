@@ -35,8 +35,8 @@ SDK install guides live in [docs.toggly.io](https://docs.toggly.io) and in the [
 | Svelte SDK Workshop | Svelte 5 + Vite | [`svelte-sdk/`](svelte-sdk/) | Native Feature/stores, session identity, Order context, variants, local gates and offline exercises with `@ops-ai/svelte-feature-flags-toggly` |
 | Vue SDK Workshop | Vue 3 + Vite | [`vue-sdk/`](vue-sdk/) | Native Feature/composables, user and Order context, variants, local gates, signed responses and offline exercises |
 | Astro SDK Sample | Astro 7 (SSG/SSR) + React/Vue/Svelte islands | [`astro-sdk/`](astro-sdk/) | Server Feature gates, middleware and x-feature page gate, request identity, Order VIP, filter matrix and mixed islands with `@ops-ai/astro-feature-flags-toggly` |
-| SolidJS SDK Workshop | SolidJS 1.9 + Vite | [`solidjs-sdk/`](solidjs-sdk/) | Native browser signals, signed definitions, provider-scoped targeting, Order context and local gates |
-| SolidStart SDK Workshop | SolidStart 2 + Node 24 | [`solidstart-sdk/`](solidstart-sdk/) | Request-scoped backend guards, signed public SSR hydration, navigation, entity and local gates |
+| SolidJS SDK Workshop | SolidJS 2 + Vite | [`solidjs-sdk/`](solidjs-sdk/) | Native browser signals, signed definitions, provider-scoped targeting, Order context and local gates |
+| SolidStart SDK Workshop | Solid 2 + Start SSR + Node 24 | [`solidstart-sdk/`](solidstart-sdk/) | Request-scoped backend guards, signed public SSR hydration, navigation, entity and local gates |
 | Next.js SDK Showcase | Next.js 15 (App Router) | [`nextjs-server-sdk/`](nextjs-server-sdk/) | Server Components, Client hooks, and Edge middleware with `@ops-ai/nextjs-toggly-*` |
 | Elixir Phoenix SDK Showcase | Phoenix 1.8 / LiveView 1.2 / OTP 29 | [`elixir-phoenix-sdk/`](elixir-phoenix-sdk/) | Local evaluation, signed definitions, Plug routes and isolated LiveView contexts |
 | Nuxt SDK Showcase | Nuxt 4 / Node 22 | [`nuxt-sdk/`](nuxt-sdk/) | Vue gates, Nitro request context, Order entities, eleven filters and protected handlers with `@ops-ai/nuxt-toggly` |
@@ -57,7 +57,7 @@ SDK install guides live in [docs.toggly.io](https://docs.toggly.io) and in the [
 | Node Express SDK Sample | Express 5 | [`nodejs-express-sdk/`](nodejs-express-sdk/) | Request middleware, HTTP gates, identities, Order context and filter matrix |
 | Node Koa SDK Sample | Koa 3 | [`nodejs-koa-sdk/`](nodejs-koa-sdk/) | Request-scoped middleware, native gates, identities, Order context and all eleven filters with `@ops-ai/toggly-koa` |
 | NestJS SDK Sample | NestJS 11 HTTP | [`nestjs-sdk/`](nestjs-sdk/) | Request-scoped DI, decorators, guards, entity context and filters |
-| Node Hono SDK Showcase | Hono 4 / Node 22 | [`nodejs-hono-sdk/`](nodejs-hono-sdk/) | Request context, middleware gates, eleven filters and Order entities with `@ops-ai/toggly-hono` |
+| Node Hono SDK Showcase | Hono 5 / Node 22.12+ | [`nodejs-hono-sdk/`](nodejs-hono-sdk/) | Request context, middleware gates, eleven filters and Order entities with `@ops-ai/toggly-hono` |
 | Docusaurus SDK Workshop | Docusaurus 3 + React | [`docusaurus-sdk/`](docusaurus-sdk/) | Native MDX/React flags, core Order mapping, live snapshots and build/browser boundaries |
 | Blazor SDK Workshop | .NET 10 SSR / Server / WebAssembly / Auto | [`blazor-sdk/`](blazor-sdk/) | Native gates, scoped identity, Order, filters, hydration and lifecycle |
 | .NET SDK Workshop | ASP.NET Core 10 MVC / Razor | [`dotnet-sdk/`](dotnet-sdk/) | Native gates, variants, request targeting, Order, filters, Hangfire, HealthChecks and NSwag |
