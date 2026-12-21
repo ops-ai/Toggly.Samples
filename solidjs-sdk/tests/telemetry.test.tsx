@@ -1,7 +1,12 @@
 import { gunzipSync } from 'node:zlib';
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@solidjs/testing-library';
-import { TogglyProvider, useToggly, type TogglyOptions } from '@ops-ai/solid-feature-flags-toggly';
+import { cleanup, render } from './render';
+import { screen } from '@testing-library/dom';
+import {
+  TogglyProvider,
+  useToggly,
+  type TogglyOptions,
+} from '@ops-ai/solid-feature-flags-toggly/solid2';
 import App from '../src/App';
 import { defaults } from '../src/catalog';
 
