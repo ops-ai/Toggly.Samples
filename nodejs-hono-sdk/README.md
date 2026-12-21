@@ -1,8 +1,8 @@
 # Node Hono SDK sample
 
-Runnable Hono app that shows how Toggly attaches evaluation helpers to each request via `@ops-ai/toggly-hono` middleware. Requires Node 22+.
+This sample shows how Toggly attaches evaluation helpers to each Hono request via `@ops-ai/toggly-hono` middleware. Hono 5 requires Node.js 22.12 or later.
 
-The published `@ops-ai/toggly-hono` 0.5 adapter requires Hono 4 and `@ops-ai/toggly-node-core` 0.14.x. Check its dependency ranges before upgrading either package.
+The `@ops-ai/toggly-hono` 0.6 adapter supports Hono 4 and 5 and uses `@ops-ai/toggly-node-core` 0.15.x. The sample uses Hono 5.
 
 ## Quick start
 
@@ -71,7 +71,7 @@ await toggly.client.isFeatureOn(key, toggly.context, inputs(c.req).order);
 app.get('/api/features', featuresHandler);
 ```
 
-`featuresHandler` exposes a global snapshot, not per-request evaluation ([OPS-2001](https://linear.app/opsai/issue/OPS-2001)). Experiments are boolean-only in Node packages ([OPS-2002](https://linear.app/opsai/issue/OPS-2002)).
+`featuresHandler` exposes a global snapshot ([OPS-2001](https://linear.app/opsai/issue/OPS-2001)). The dashboard chooses its layout with a boolean flag. For a named variant, use `await c.get('toggly').getVariant(key)`.
 
 Call `closeHonoToggly()` when the process exits (`src/server.js`). One configured app per process.
 
