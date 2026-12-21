@@ -10,8 +10,8 @@ and presentation gates are not authorization.
 
 ## Quick start
 
-Use Node **22.23.4+** (Astro 7.4.7 engines require `>=22.23.4`; this sample
-matches the Samples CI / LiveE2E Node pin) and npm **11**.
+Use Node **22.23.4+** and npm **11**. The sample CI workflow uses Node
+22.23.4, the minimum version Astro 7.5.2 supports.
 
 ```sh
 cd astro-sdk
@@ -31,18 +31,17 @@ Installed host and integration versions (Toggly package pins and the full graph 
 
 | Package | Version |
 | --- | --- |
-| Astro | 7.4.7 |
-| `@astrojs/node` | 11.1.9 |
-| `@astrojs/react` / `vue` / `svelte` | 7.1.0 / 7.1.2 / 9.1.2 |
-| React / Vue / Svelte | 19.3.0 / 3.5.44 / 5.57.3 |
+| Astro | 7.5.2 |
+| `@astrojs/node` | 11.2.1 |
+| `@astrojs/react` / `vue` / `svelte` | 7.1.10 / 7.1.6 / 9.1.7 |
+| React / Vue / Svelte | 19.3.0 / 3.5.47 / 5.60.1 |
 | TypeScript | 6.0.3 |
 | `@astrojs/check` | 0.9.12 |
 
-React and React DOM are pinned together. TypeScript stays on **6.0.3**, the
-newest published release in `@astrojs/check` 0.9.10's peer range
-(`^5.0.0 || ^6.0.0`). TypeScript 7 is not landed: no published
-`@astrojs/check` (latest 0.9.10) or current Astro 7.3.2 toolchain declares a
-`^7` TypeScript peer.
+React and React DOM are pinned together. TypeScript stays on **6.0.3**
+because it satisfies both `@astrojs/check` 0.9.12 (`^5.0.0 || ^6.0.0`)
+and `@astrojs/svelte` 9.1.7 (`^5.3.3 || ^6.0.0`). Both peer ranges
+exclude TypeScript 7.
 
 `npm run build` produces the Node adapter SSR server used by Live E2E and
 `npm start`. `npm run build:static` builds the static SSG teaching site
