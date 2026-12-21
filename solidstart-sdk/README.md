@@ -15,7 +15,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open **http://localhost:5173**. Empty keys show configuration banners and safe defaults. Set keys in `.env` and rebuild when changing any `VITE_` variable.
+Open **http://localhost:5173**. Empty keys show configuration banners and safe defaults. Both `npm run dev` and `npm start` load the optional `.env` file in this directory. Shell variables take precedence. Restart after editing the file. For production, run `npm run build` before `npm start` and rebuild when changing any `VITE_` variable.
 
 | Variable                 | Role                                         |
 | ------------------------ | -------------------------------------------- |
