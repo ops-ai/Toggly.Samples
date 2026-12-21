@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@solidjs/testing-library';
+import { cleanup, render } from './render';
+import { fireEvent, screen, waitFor } from '@testing-library/dom';
 import App from '../src/App';
 import { defaults, sections } from '../src/catalog';
 afterEach(cleanup);
@@ -11,18 +12,27 @@ describe('SolidJS workshop', () => {
     await screen.findByText('New dashboard');
     expect(screen.getByText('Standard checkout')).toBeTruthy();
     fireEvent.click(screen.getByText('Evaluate dashboard'));
-    expect(screen.getByText('new-dashboard: true')).toBeTruthy();
+    expect(await screen.findByText('new-dashboard: true')).toBeTruthy();
+    expect(await screen.findByText(`Snapshot keys: ${Object.keys(defaults).length}`)).toBeTruthy();
   });
   it('exercises local gate narrowing and targeting controls offline', async () => {
     render(() => <App config={{ flagDefaults: defaults }} />);
     await screen.findByText('API v2 ready.');
     fireEvent.click(screen.getByLabelText('Device ready for API v2'));
-    expect(screen.getByText('API v2 held by remote or local gate.')).toBeTruthy();
+    expect(await screen.findByText('API v2 held by remote or local gate.')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Device ready for API v2'));
+    expect(await screen.findByText('API v2 ready.')).toBeTruthy();
     fireEvent.click(screen.getByText('Matching preset'));
-    expect((screen.getByLabelText('Identity') as HTMLInputElement).value).toBe('alice');
+    await waitFor(() =>
+      expect((screen.getByLabelText('Identity') as HTMLInputElement).value).toBe('alice'),
+    );
     fireEvent.click(screen.getByText('Non-matching preset'));
-    expect((screen.getByLabelText('Identity') as HTMLInputElement).value).toBe('bob');
+    await waitFor(() =>
+      expect((screen.getByLabelText('Identity') as HTMLInputElement).value).toBe('bob'),
+    );
     fireEvent.click(screen.getByText('Clear identity, groups and claims'));
-    expect((screen.getByLabelText('Identity') as HTMLInputElement).value).toBe('');
+    await waitFor(() =>
+      expect((screen.getByLabelText('Identity') as HTMLInputElement).value).toBe(''),
+    );
   });
 });

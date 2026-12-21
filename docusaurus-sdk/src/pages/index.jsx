@@ -103,11 +103,10 @@ export default function Home() {
             {JSON.stringify(catalog.users[preset], null, 2)}
           </pre>
           <p>
-            Identity is supported at client creation and is sent before the
-            first evaluation. This binding/core release has no groups, claims or
-            setContext configuration. Groups/claims shown here explain the
-            fixture; they are not sent in live mode. A session change creates
-            fresh clients; it does not mutate server-wide identity.
+            Switching users creates fresh clients with the selected identity.
+            The groups and claims shown here describe the offline fixtures.
+            Live E2E also sends the selected demo role when the matching
+            identity and role cookies are present.
           </p>
         </section>
         <OrderContext />
