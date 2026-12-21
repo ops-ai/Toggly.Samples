@@ -5,7 +5,7 @@ import {
   createTogglyRequest,
   serializeSnapshot,
 } from '@ops-ai/solid-feature-flags-toggly/server';
-import { createClient } from '@ops-ai/solid-feature-flags-toggly';
+import { createClient } from '@ops-ai/solid-feature-flags-toggly/solid2';
 import { keys, defaults, order } from '../src/catalog.ts';
 test('SDK API defaults, public allowlist and guarded action behavior', async () => {
   const client = createTogglyClient({

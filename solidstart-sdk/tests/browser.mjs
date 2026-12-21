@@ -29,7 +29,7 @@ const serverArguments = development
       '--strictPort',
       '--force',
     ]
-  : ['.output/server/index.mjs'];
+  : ['server.mjs'];
 const server = spawn(process.execPath, serverArguments, {
   env: {
     ...process.env,
@@ -105,10 +105,14 @@ await runWithCleanup(
     };
     await page.goto('http://127.0.0.1:5198');
     if (development) {
-      // Await the real lazy toolbar graph: rendered SSR headings alone cannot
-      // prove that its browser-only CommonJS dependency imported successfully.
+      // Exercise the installed devtools module and its lazy error viewer.
       assert.equal(await importDevelopmentToolbar(page), 'function');
-      await page.locator('[tc-toolbar]').waitFor();
+      const handle = page.locator('[data-solid-dev-toolbar-handle]');
+      await handle.click();
+      await page.locator('[data-solid-dev-toolbar-view="health"]').click();
+      await page.locator('[data-solid-health-viewer]').waitFor();
+      await page.keyboard.press('Alt+Shift+D');
+      await page.locator('[data-solid-health-viewer]').waitFor({ state: 'hidden' });
     }
     for (const name of [
       'Home',
