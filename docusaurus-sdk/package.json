@@ -20,7 +20,18 @@
     "react-dom": "19.3.0"
   },
   "overrides": {
-    "@ops-ai/toggly-hooks-types": "1.4.7"
+    "@ops-ai/toggly-hooks-types": "1.4.7",
+    "serialize-javascript": "7.1.7",
+    "websocket-driver": "0.8.3",
+    "uuid": "11.1.1",
+    "tinypool": "2.2.0",
+    "css-what": "8.1.0",
+    "glob": "15.0.20",
+    "minimatch": "11.0.31",
+    "parse5": "8.1.1",
+    "parse5-htmlparser2-tree-adapter": "8.0.2",
+    "js-yaml": "4.3.3",
+    "ws": "8.23.4"
   },
   "engines": {
     "node": ">=22.23.2"
