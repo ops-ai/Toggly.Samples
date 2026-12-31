@@ -27,6 +27,8 @@
   },
   "overrides": {
     "@ops-ai/toggly-eval": "2.1.1",
-    "@nuxt/cli": "4.0.3"
+    "@nuxt/cli": "4.0.3",
+    "glob": "15.0.20",
+    "minimatch": "11.0.31"
   }
 }
